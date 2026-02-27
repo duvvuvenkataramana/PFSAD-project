@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .stat-card {
+        border-radius: 20px;
+        transition: 0.3s ease;
+        cursor: pointer;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .stat-number {
+        font-size: 32px;
+        font-weight: 600;
+    }
+
+    .welcome-title {
+        font-weight: 600;
+        margin-bottom: 30px;
+    }
+</style>
+
+<h2 class="welcome-title">
+    Welcome, {{ user.username }} 👋
+</h2>
+
+<div class="row g-4">
+
+    <!-- Total Scholarships -->
+    <div class="col-md-4">
+        <a href="{% url 'scholarship_list' %}" class="text-decoration-none">
+            <div class="card stat-card shadow p-4 text-center text-white"
+                 style="background: linear-gradient(45deg, #0d6efd, #6610f2);">
+
+                <div class="stat-number">
+                    🎓 {{ total_scholarships }}
+                </div>
+                <p class="mb-0 mt-2">Total Scholarships</p>
+
+            </div>
+        </a>
+    </div>
+
+    <!-- My Applications -->
+    <div class="col-md-4">
+        <a href="{% url 'my_applications' %}" class="text-decoration-none">
+            <div class="card stat-card shadow p-4 text-center text-dark"
+                 style="background: linear-gradient(45deg, #ffc107, #ffb300);">
+
+                <div class="stat-number">
+                    📄 {{ my_applications }}
+                </div>
+                <p class="mb-0 mt-2">Your Applications</p>
+
+            </div>
+        </a>
+    </div>
+
+    <!-- Approved -->
+    <div class="col-md-4">
+        <a href="{% url 'my_applications' %}?status=Approved"
+           class="text-decoration-none">
+            <div class="card stat-card shadow p-4 text-center text-white"
+                 style="background: linear-gradient(45deg, #198754, #20c997);">
+
+                <div class="stat-number">
+                    ✅ {{ approved }}
+                </div>
+                <p class="mb-0 mt-2">Approved</p>
+
+            </div>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

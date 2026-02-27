@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    .signup-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .signup-card {
+        width: 100%;
+        max-width: 450px;
+        padding: 40px;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+    }
+
+    .signup-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .signup-title {
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .btn-signup {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        border: none;
+        color: white;
+        font-weight: 500;
+        padding: 10px;
+        border-radius: 10px;
+        transition: 0.3s ease;
+    }
+
+    .btn-signup:hover {
+        transform: scale(1.03);
+        opacity: 0.9;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="signup-wrapper">
+    <div class="signup-card">
+
+        <!-- Dynamic Title -->
+        <h2 class="signup-title">
+            {{ page_title }} Create Account ✨
+        </h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                {{ form.email }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                {{ form.password1 }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+
+            <button type="submit" class="btn btn-signup w-100">
+                Create Account
+            </button>
+        </form>
+
+        <p class="text-center mt-4">
+            Already have an account?
+            <a href="{% url 'login' %}" class="fw-semibold">
+                Login
+            </a>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

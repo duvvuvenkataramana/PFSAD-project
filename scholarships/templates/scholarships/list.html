@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="hero mb-5 text-center">
+    <h1 class="fw-bold">Find Your Dream Scholarship 🎓</h1>
+    <p class="text-muted">Apply easily and track your applications</p>
+</div>
+
+<div class="row">
+{% for s in scholarships %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-lg border-0 rounded-4 h-100 p-3">
+
+            <h5 class="fw-bold mb-2">{{ s.title }}</h5>
+
+            <p class="text-muted">
+                {{ s.description|truncatewords:15 }}
+            </p>
+
+            <p><strong>Amount:</strong> ₹{{ s.amount }}</p>
+            <p><strong>Deadline:</strong> {{ s.deadline }}</p>
+
+            <div class="mt-auto">
+
+                {% if user.is_authenticated %}
+
+                    {% if s.id in applied_scholarships %}
+                        <button class="btn btn-success w-100 mt-2" disabled>
+                            ✔ Applied
+                        </button>
+                    {% else %}
+                        <a href="{% url 'apply_scholarship' s.pk %}"
+                           class="btn btn-primary w-100 mt-2">
+                            Apply Now
+                        </a>
+                    {% endif %}
+
+                {% else %}
+                    <a href="{% url 'login' %}"
+                       class="btn btn-secondary w-100 mt-2">
+                        Login to Apply
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+{% empty %}
+    <div class="text-center">
+        <h5>No scholarships available right now.</h5>
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
