@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 
 # ----------------------
 # Base Directory
@@ -10,9 +11,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # ----------------------
 SECRET_KEY = 'django-insecure-change-this-later'
 
-DEBUG = True   # Change to False in production
+DEBUG = False  # MUST be False in deployment
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['24000306466.pythonanywhere.com']  # <-- change if username differs
 
 # ----------------------
 # Applications
@@ -25,7 +26,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'scholarships',  # Your app
+    'scholarships',
 ]
 
 # ----------------------
@@ -52,7 +53,7 @@ ROOT_URLCONF = 'scholarship_system.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],  # Main templates folder
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -68,22 +69,17 @@ TEMPLATES = [
 WSGI_APPLICATION = 'scholarship_system.wsgi.application'
 
 # ----------------------
-# Database
+# Database (SQLite for PythonAnywhere)
 # ----------------------
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'scholarship_db',
-        'USER': 'postgres',
-        'PASSWORD': 'Vr@1291981',
-        'HOST': 'localhost',
-        'PORT': '5432',
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
 # ----------------------
 # Password Validation
-# (EMPTY for easy passwords - Project Use Only)
 # ----------------------
 AUTH_PASSWORD_VALIDATORS = []
 
